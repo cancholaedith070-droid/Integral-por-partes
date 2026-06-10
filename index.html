@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Integrales por Partes</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#0f172a;
+color:white;
+padding:20px;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+background:#1e293b;
+padding:25px;
+border-radius:15px;
+}
+
+h1{
+text-align:center;
+color:#38bdf8;
+}
+
+input{
+width:100%;
+padding:15px;
+font-size:18px;
+border:none;
+border-radius:10px;
+margin-top:15px;
+}
+
+button{
+width:100%;
+padding:15px;
+margin-top:10px;
+font-size:18px;
+background:#2563eb;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+.paso{
+margin-top:10px;
+padding:12px;
+background:#334155;
+border-left:5px solid #38bdf8;
+border-radius:8px;
+}
+
+#resultado{
+margin-top:20px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>Calculadora de Integrales por Partes</h1>
+
+<p>Ejemplos:</p>
+
+<ul>
+<li>x*e^x</li>
+<li>x*sin(x)</li>
+<li>x*cos(x)</li>
+<li>ln(x)</li>
+</ul>
+
+<input
+id="integral"
+placeholder="Escribe la integral">
+
+<button onclick="resolver()">
+Resolver
+</button>
+
+<div id="resultado"></div>
+
+</div>
+
+<script>
+
+function resolver(){
+
+const expr =
+document.getElementById("integral").value
+.replace(/\s/g,'');
+
+let html = "";
+
+if(expr==="x*e^x"){
+
+html=`
+<div class="paso">
+Paso 1:
+u = x
+</div>
+
+<div class="paso">
+du = dx
+</div>
+
+<div class="paso">
+dv = e^x dx
+</div>
+
+<div class="paso">
+v = e^x
+</div>
+
+<div class="paso">
+∫x·e^x dx
+=
+x·e^x - ∫e^x dx
+</div>
+
+<div class="paso">
+Resultado:
+x·e^x - e^x + C
+</div>
+`;
+
+}
+
+else if(expr==="x*sin(x)"){
+
+html=`
+<div class="paso">
+u = x
+</div>
+
+<div class="paso">
+du = dx
+</div>
+
+<div class="paso">
+dv = sin(x)dx
+</div>
+
+<div class="paso">
+v = -cos(x)
+</div>
+
+<div class="paso">
+∫xsin(x)dx
+=
+-xcos(x)+∫cos(x)dx
+</div>
+
+<div class="paso">
+Resultado:
+-xcos(x)+sin(x)+C
+</div>
+`;
+
+}
+
+else if(expr==="x*cos(x)"){
+
+html=`
+<div class="paso">
+u=x
+</div>
+
+<div class="paso">
+du=dx
+</div>
+
+<div class="paso">
+dv=cos(x)dx
+</div>
+
+<div class="paso">
+v=sin(x)
+</div>
+
+<div class="paso">
+∫xcos(x)dx
+=
+xsin(x)-∫sin(x)dx
+</div>
+
+<div class="paso">
+Resultado:
+xsin(x)+cos(x)+C
+</div>
+`;
+
+}
+
+else if(expr==="ln(x)"){
+
+html=`
+<div class="paso">
+Reescribimos:
+∫ln(x)dx
+=
+∫1·ln(x)dx
+</div>
+
+<div class="paso">
+u=ln(x)
+</div>
+
+<div class="paso">
+du=(1/x)dx
+</div>
+
+<div class="paso">
+dv=dx
+</div>
+
+<div class="paso">
+v=x
+</div>
+
+<div class="paso">
+xln(x)-∫1dx
+</div>
+
+<div class="paso">
+Resultado:
+xln(x)-x+C
+</div>
+`;
+
+}
+
+else{
+
+html=`
+<div class="paso">
+Esta versión básica reconoce:
+<br><br>
+x*e^x<br>
+x*sin(x)<br>
+x*cos(x)<br>
+ln(x)
+</div>
+`;
+
+}
+
+document.getElementById("resultado").innerHTML = html;
+
+}
+
+</script>
+
+</body>
+</html>
